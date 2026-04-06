@@ -6,6 +6,7 @@
 import { Helmet } from 'react-helmet-async';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { motion } from 'motion/react';
+import { Analytics } from '@vercel/analytics/react';
 import { Navbar, Footer } from './components/SiteChrome';
 import { BookingForm } from './components/BookingForm';
 import { PrivacyPage } from './pages/PrivacyPage';
@@ -416,13 +417,16 @@ function HomePage() {
 
 export default function App() {
   return (
-    <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/book" element={<BookDepositPage />} />
-      <Route path="/booking-confirmed" element={<BookingConfirmedPage />} />
-      <Route path="/privacy" element={<PrivacyPage />} />
-      <Route path="/terms" element={<TermsPage />} />
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+    <>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/book" element={<BookDepositPage />} />
+        <Route path="/booking-confirmed" element={<BookingConfirmedPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/terms" element={<TermsPage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+      <Analytics />
+    </>
   );
 }
